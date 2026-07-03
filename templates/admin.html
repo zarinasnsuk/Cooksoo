@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+
+<body class="font-sans bg-gray-100">
+
+    <header class="bg-gray-800 text-white text-center py-4">
+        <h3>Добро Пожаловать в Admin Panel!</h3>
+    </header>
+
+    <div class="container max-w-screen-xl mx-auto bg-white border border-gray-300 rounded-lg p-8 my-8 shadow-md">
+
+        <div>
+            <h4 class="text-lg font-semibold mt-4 border-b-2 pb-2">Добавить категорию</h4>
+            <form action="/add_category" method="post" class="grid gap-4 mt-4">
+                <input name="category_name" placeholder="Название категории" type="text" required
+                    class="w-full p-2 border border-gray-300 rounded box-border">
+                <input class="save bg-blue-500 text-white px-4 py-2 rounded cursor-pointer" type="submit"
+                    value="Добавить">
+            </form>
+
+            <h4 class="text-lg font-semibold mt-4 border-b-2 pb-2">Удалить категорию</h4>
+            <form action="/delete_category" method="post" class="mt-4 mb-4">
+                <label for="delete_category_id">Выберите категорию для удаления:</label>
+                <select name="delete_category_id" required
+                    class="w-full p-2 border border-gray-300 rounded box-border mt-4">
+                    {% for category in categories %}
+                    <option value="{{ category[0] }}">{{ category[1] }}</option>
+                    {% endfor %}
+                </select>
+                <input type="submit" value="Удалить"
+                    class="bg-blue-500 text-white px-4 py-2 rounded cursor-pointer mt-4">
+            </form>
+
+            <h4 class="text-lg font-semibold mt-4 border-b-2 pb-2">Добавить продукт</h4>
+            <form action="/add_dish" method="post" enctype="multipart/form-data" class="grid gap-4 mt-4">
+                <input name="dish_name" placeholder="Название продукта" type="text" required
+                    class="w-full p-2 border border-gray-300 rounded box-border">
+                <label for="category_id">Выберите категорию:</label>
+                <select name="category_id" id="category_id" required
+                    class="w-full p-2 border border-gray-300 rounded box-border">
+                    {% for category in categories %}
+                    <option value="{{ category[0] }}">{{ category[1] }}</option>
+                    {% endfor %}
+                </select>
+                <label for="price">Price:</label>
+                <input type="text" name="price" required
+                    class="w-full p-2 border border-gray-300 rounded box-border">
+                <input type="file" name="image_path" accept="image/*"
+                    class="w-full p-2 border border-gray-300 rounded box-border">
+                <input type="submit" value="Добавить"
+                    class="bg-blue-500 text-white px-4 py-2 rounded cursor-pointer mt-2">
+            </form>
+
+            <h4 class="text-lg font-semibold mt-4 border-b-2 pb-2">Редактировать продукт</h4>
+            <form action="/edit_dish" method="post" enctype="multipart/form-data" class="grid gap-4 mt-4">
+                <label for="edit_dish_id">Выберите продукт:</label>
+                <select name="edit_dish_id" required
+                    class="w-full p-2 border border-gray-300 rounded box-border">
+                    {% for dish in dishes %}
+                    <option value="{{ dish[0] }}">{{ dish[1] }}</option>
+                    {% endfor %}
+                </select>
+
+                <input name="edit_dish_name" placeholder="Новое название продукта" type="text" required
+                    class="w-full p-2 border border-gray-300 rounded box-border">
+
+                <label for="edit_category_id">Выберите новую категорию:</label>
+                <select name="edit_category_id" required
+                    class="w-full p-2 border border-gray-300 rounded box-border">
+                    {% for category in categories %}
+                    <option value="{{ category[0] }}">{{ category[1] }}</option>
+                    {% endfor %}
+                </select>
+
+                <input type="file" name="edit_image" accept="image/*"
+                    class="w-full p-2 border border-gray-300 rounded box-border">
+                <input type="submit" value="Сохранить"
+                    class="bg-blue-500 text-white px-4 py-2 rounded cursor-pointer mt-2">
+            </form>
+
+            <h4 class="text-lg font-semibold mt-4 border-b-2 pb-2">Управление курьерами</h4>
+            <a href="/couriers"
+                class="button block text-center text-white bg-gray-800 hover:bg-gray-900 py-4 px-2 rounded-md"> Нажмите
+                чтобы управлять курьерами</a>
+
+            <h4 class="text-lg font-semibold mt-4 border-b-2 pb-2">Новый промокод</h4>
+            <a href="/promotions"
+                class="button block text-center text-white bg-gray-800 hover:bg-gray-900 py-4 px-2 rounded-md">Создать
+                промокод</a>
+
+            <h4 class="text-lg font-semibold mt-4 border-b-2 pb-2">Управление филиалами</h4>
+            <a href="/branches"
+                class="button block text-center text-white bg-gray-800 hover:bg-gray-900 py-4 px-2 rounded-md">Нажмите
+                чтобы управлять филиалами</a>
+
+            <table class="w-full mt-4 mt-10">
+                <thead>
+                    <tr>
+                        <th class="bg-gray-800 text-white py-2">Категория</th>
+                        <th class="bg-gray-800 text-white py-2">Название блюда</th>
+                        <th class="bg-gray-800 text-white py-2">Изображение</th>
+                        <th class="bg-gray-800 text-white py-2">Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for dish in dishes %}
+                    <tr>
+                        <td>
+                            {% for category in categories %}
+                            {% if category[0] == dish[3] %}
+                            {{ category[1] }}
+                            {% endif %}
+                            {% endfor %}
+                        </td>
+                        <td>{{ dish[1] }}</td>
+                        <td>
+                            {% if dish[2] %}
+                            <img src="{{ dish[2] }}" alt="{{ dish[1] }}" width="120">
+                            {% else %}
+                            No Image
+                            {% endif %}
+                        </td>
+                        <td>
+                            <form method="post" action="/delete_dish">
+                                <input type="hidden" name="dish_id" value="{{ dish[0] }}">
+                                <input type="submit" value="Удалить"
+                                    class="bg-blue-500 text-white px-4 py-2 rounded cursor-pointer">
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <a href="/"
+                class="mt-5 button block text-center text-white bg-gray-800 hover:bg-gray-900 py-4 px-2 rounded-md">Вернуться
+                назад</a>
+
+        </div>
+    </div>
+
+</body>
+
+</html>

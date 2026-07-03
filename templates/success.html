@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Спасибо</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f2f2f2;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #333;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            margin: 10px 0;
+        }
+        .dish-container {
+            display: flex;
+            align-items: center;
+        }
+        .dish-info {
+            flex: 1;
+        }
+        .dish-name {
+            font-weight: bold;
+        }
+        .image-container {
+            flex: 1;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+        form {
+            margin-top: 20px;
+        }
+        input[type="submit"] {
+            background-color: #333;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Спасибо, {{ name }}</h1>
+        <p>Ваши заказанные блюда:</p>
+        <ul>
+            {% for dish, image_path in selected_dishes %}
+                <li>
+                    <div class="dish-container">
+                        <div class="dish-info">
+                            <p class="dish-name">{{ dish }}</p>
+                        </div>
+                        <div class="image-container">
+                            {% if image_path %}
+                                <img src="{{ image_path }}" alt="{{ dish }}" width="500">
+                            {% endif %}
+                        </div>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+        
+        <form action="/orders" method="GET">
+            <input type="submit" value="Подробнее о заказе">
+        </form>
+    </div>
+</body>
+</html>

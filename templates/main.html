@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cooksoo</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+       .category {
+            cursor: pointer;
+            margin-bottom: 3px;
+            color: #fff;
+            padding: 5px;
+        }
+        .category:hover {
+            background-color: #555 !important;
+            padding: 10px;
+            transition: 0.2s;
+        }
+
+        .content {
+            background-color: #FFFF00 !important;
+        }
+    </style>
+</head>
+
+<body class="font-sans bg-yellow-200">
+
+    <div class="flex flex-wrap">
+        <div class="w-full md:w-1/5 bg-gray-800 text-white p-8 min-h-screen">
+            <img src="{{ url_for('static', filename='cooksoo (фон удален).png') }}" alt="Cooksoo Logo" class="w-full max-w-150 mb-8">
+            <h3 class="mb-4">Все категории</h3>
+            <div class="category" data-category="all">Все</div>
+            {% for category in categories %}
+            <div class="category" data-category="{{ category[0] }}">{{ category[1] }}</div>
+            {% endfor %}
+            <a href="/order" class="bg-blue-500 text-white px-4 py-2 mt-8 inline-block">+ Сделать заказ</a>
+        </div>
+
+        <div class="w-full md:w-4/5 bg-yellow-200 rounded-2xl p-8 mb-32 min-h-screen relative">
+            <div class="container mx-auto">
+                <div class="input-and-buttons flex items-center mb-8">
+                    <input type="text" id="searchDish" placeholder="Поиск блюд..." class="w-full p-4 border-b-2 border-gray-300 bg-transparent text-base text-gray-700 focus:outline-none focus:border-blue-500 transition-border duration-300">
+                    <div class="login-buttons ml-4 flex items-center">
+                        {% if "user_id" in session %}
+                        <a href="{{ url_for('logout') }}" class="bg-gray-800 text-white px-4 py-2 rounded cursor-pointer">Выход</a>
+                        {% else %}
+                        <a href="{{ url_for('login') }}" class="bg-gray-800 text-white px-4 py-2 m-3 rounded cursor-pointer">Вход</a>
+                        <a href="{{ url_for('register') }}" class="bg-gray-800 text-white px-4 py-2 rounded cursor-pointer">Регистрация</a>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap -mx-4">
+                    {% for dish in dishes %}
+                    <div class="dish-card border border-gray-300 p-8 m-6 rounded-lg w-full md:w-1/3 box-border transition-transform duration-300 ease-in-out hover:scale-105" data-category="{{ dish[3] }}">
+                        {% if dish[2] %}
+                        <img class="dish-image mb-3 w-full max-w-250" src="{{ dish[2] }}" alt="{{ dish[1] }}">
+                        {% else %}
+                        No Image
+                        {% endif %}
+                        <h2>{{ dish[1] }}</h2>
+                        {% for category in categories %}
+                        {% if category[0] == dish[3] %}
+                        <p>Категория: {{ category[1] }}</p>
+                        {% endif %}
+                        {% endfor %}
+                        <p>Цена: {{ dish[4] }} сом</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center bg-gray-800 text-white fixed bottom-0 w-full p-4">
+        <div class="contact-info inline-block md:mr-12">
+            <h3>Контакты</h3>
+            <p>Телефон: 0312 541 331</p>
+            <p>Email: cooksoo@email.com</p>
+            <p>Адрес: 176 ул. Горького, Бишкек</p>
+        </div>
+        <div class="social-media inline-block md:mr-12">
+            <h3>Социальные сети</h3>
+            <a href="https://www.instagram.com/ваш_инстаграм/" class="flex items-center">
+                <img src="https://cdn2.iconfinder.com/data/icons/social-icons-grey/512/INSTAGRAM-512.png" width="18px" alt="Instagram" class="mr-2">
+                Instagram
+            </a>
+            <a href="https://api.whatsapp.com/send?phone=1234567890" class="flex items-center">
+                <img src="https://cdn3.iconfinder.com/data/icons/social-media-black-white-2/512/BW_Whatsapp_glyph_svg-1024.png" width="20px" alt="WhatsApp" class="mr-2">
+                WhatsApp
+            </a>
+        </div>
+        <div class="color-scheme inline-block md:mr-12">
+            <h3>Режим</h3>
+            <button id="light-mode" class="bg-blue-500 text-white px-4 py-2 rounded cursor-pointer">Светлая тема</button>
+            <button id="dark-mode" class="bg-blue-500 text-white px-4 py-2 rounded cursor-pointer">Темная тема</button>
+        </div>
+        <div class="language inline-block">
+            <h3>Выбор языка</h3>
+            <select id="languageSelector" class="bg-gray-300 p-2 rounded">
+                <option value="ru">Русский</option>
+                <option value="en">English</option>
+            </select>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const languageSelector = document.getElementById('languageSelector');
+
+            languageSelector.addEventListener('change', function () {
+                const selectedLanguage = languageSelector.value;
+
+                console.log(`Выбран язык: ${selectedLanguage}`);
+            });
+        });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const darkModeButton = document.getElementById('dark-mode');
+            const lightModeButton = document.getElementById('light-mode');
+            const body = document.body;
+
+            darkModeButton.addEventListener('click', function () {
+                body.style.backgroundColor = '#333';
+                body.style.color = '#fff';
+            });
+
+            lightModeButton.addEventListener('click', function () {
+                body.style.backgroundColor = '#fff';
+                body.style.color = '#333';
+            });
+        });
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const categoryButtons = document.querySelectorAll('.category');
+            const dishCards = document.querySelectorAll('.dish-card');
+
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    const selectedCategory = this.getAttribute('data-category');
+                    updateDishes(selectedCategory);
+                });
+            });
+
+            function updateDishes(category) {
+                dishCards.forEach(card => {
+                    const cardCategory = card.getAttribute('data-category');
+                    if (category === 'all' || category === cardCategory) {
+                        card.style.display = 'inline-block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+        });
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const categoryButtons = document.querySelectorAll('.category');
+            const dishCards = document.querySelectorAll('.dish-card');
+            const searchInput = document.getElementById('searchDish');
+
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    const selectedCategory = this.getAttribute('data-category');
+                    updateDishes(selectedCategory);
+                });
+            });
+
+            searchInput.addEventListener('input', function () {
+                const searchText = this.value.toLowerCase();
+                filterDishes(searchText);
+            });
+
+            function updateDishes(category) {
+                dishCards.forEach(card => {
+                    const cardCategory = card.getAttribute('data-category');
+                    if (category === 'all' || category === cardCategory) {
+                        card.style.display = 'inline-block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+
+            function filterDishes(searchText) {
+                dishCards.forEach(card => {
+                    const dishName = card.querySelector('h2').innerText.toLowerCase();
+                    if (dishName.includes(searchText)) {
+                        card.style.display = 'inline-block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+        });
+    </script>
+
+</body>
+
+</html>

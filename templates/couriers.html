@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Couriers</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 0;
+        }
+
+        h4 {
+            text-align: center;
+        }
+
+        h3 {
+            text-align: center;
+            background-color: #333;
+            color: #fff;
+            padding: 20px;
+            margin-top: 0;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        p {
+            margin: 10;
+        }
+
+        form {
+            display: inline-block;
+            margin-left: 10px;
+        }
+
+        input[type="text"], input[type="submit"] {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+        }
+
+        input[type="submit"] {
+            background-color: #4CAF50;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            background-color: #333;
+            color: #fff;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+
+        a:hover {
+            background-color: #555;
+        }
+    </style>
+</head>
+<body>
+    <h3>Курьеры</h3>
+    <h4>Добавить курьера</h4>
+    <form action="/add_courier" method="post">
+        <input name="courier_name" placeholder="Имя курьера" type="text">
+        <input name="courier_phone" placeholder="Телефон курьера" type="text">
+        <input type="submit" value="Добавить">
+    </form>
+    <ul>
+        {% for courier in couriers %}
+            <li>
+                <p><strong>Имя курьера:</strong> {{ courier[1] }}</p>
+                <p><strong>Телефон курьера:</strong> {{ courier[2] }}</p>
+                <p><strong>Кординаты курьера:</strong> Не установленно </p>
+                <form method="post" action="/delete_courier">
+                    <input type="hidden" name="courier_id" value="{{ courier[0] }}">
+                    <input type="submit" value="Удалить курьера">
+                </form>
+            </li>
+        {% endfor %}
+    </ul>
+
+    <a href="/admin">Вернуться назад</a>
+</body>
+</html>

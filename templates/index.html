@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cooksoo</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+
+<body class="font-sans ">
+
+    <div class="header flex items-center justify-center bg-gray-800 text-white py-4">
+        <a href="/admin" class="block text-center m-2">панель <span class="admin-link underline">Администратора</span></a>
+        <img src="https://cdn0.iconfinder.com/data/icons/business-startup-10/50/76-512.png" width="30" class="ml-5">
+    </div>
+
+    <img class="cooksoo mx-auto my-8" src="https://play-lh.googleusercontent.com/lCJz8xCmixsnnAxgWgfK8z5dTQ88MSCN3JnroY16OrT0S-BBrAWqHehhTn7XrPznttc"
+        width="200">
+
+    <form action="/success" method="post" class="max-w-screen-md mx-auto bg-white border border-gray-300 p-8 mb-8 rounded-lg">
+        <input name="name" placeholder="Введите свое имя" type="text"
+            class="w-full p-2 border border-gray-300 rounded my-2">
+        <h4 class="text-lg font-semibold my-2">Выберите категорию:</h4>
+        <select name="category_id" id="categorySelect"
+            class="w-full p-2 border border-gray-300 rounded my-2">
+            {% for category in categories %}
+            <option value="{{ category[0] }}">{{ category[1] }}</option>
+            {% endfor %}
+        </select>
+        <h4 class="text-lg font-semibold my-2">Выберите блюдо(а):</h4>
+        {% for dish in dishes %}
+        <label class="dish-checkbox block my-2">
+            <input type="checkbox" name="food" value="{{ dish[0] }}" data-category="{{ dish[3] }}"
+                class="dish-checkbox-item">
+            {{ dish[1] }}
+        </label>
+        {% endfor %}
+        <input type="submit" value="Заказать!"
+            class="bg-gray-800 text-white px-4 py-2 rounded cursor-pointer mt-4">
+    </form>
+
+    <footer class="bg-gray-800 text-white px-6 pb-5 py-4 md:pl-20">
+        <div class="contact-info inline-block md:mr-20">
+            <h3 class="text-lg font-semibold">Контакты</h3>
+            <p>Телефон: 0312 541 331</p>
+            <p>Email: cooksoo@email.com</p>
+            <p>Адрес: 176 ул. Горького, Бишкек</p>
+        </div>
+        <div class="social-media inline-block md:mr-20">
+            <h3 class="text-lg font-semibold">Социальные сети</h3>
+            <div class="social-media">
+                <a href="https://www.instagram.com/ваш_инстаграм/" class="flex items-center">
+                    <img src="https://cdn2.iconfinder.com/data/icons/social-icons-grey/512/INSTAGRAM-512.png"
+                        width="18px" alt="Instagram" class="mr-2">
+                    Instagram
+                </a>
+                <a href="https://api.whatsapp.com/send?phone=1234567890" class="flex items-center">
+                    <img src="https://cdn3.iconfinder.com/data/icons/social-media-black-white-2/512/BW_Whatsapp_glyph_svg-1024.png"
+                        width="20px" alt="WhatsApp" class="mr-2">
+                    WhatsApp
+                </a>
+            </div>
+        </div>
+        <div class="color-scheme inline-block md:mr-20">
+            <h3 class="text-lg font-semibold">Режим</h3>
+            <button id="dark-mode"
+                class="bg-blue-500 text-white px-4 py-2 rounded cursor-pointer">Темная тема</button>
+            <button id="light-mode"
+                class="bg-blue-500 text-white px-4 py-2 rounded cursor-pointer">Светлая тема</button>
+        </div>
+        <div class="language inline-block">
+            <h3 class="text-lg font-semibold">Выбор языка</h3>
+            <select class="bg-gray-300 p-2 rounded">
+                <option value="ru">Русский</option>
+                <option value="en">English</option>
+            </select>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const darkModeButton = document.getElementById('dark-mode');
+            const lightModeButton = document.getElementById('light-mode');
+            const body = document.body;
+
+            darkModeButton.addEventListener('click', function () {
+                body.style.backgroundColor = '#333';
+                body.style.color = '#333';
+            });
+
+            lightModeButton.addEventListener('click', function () {
+                body.style.backgroundColor = '#fff';
+                body.style.color = '#333';
+            });
+        });
+    </script>
+
+    <script>
+        const categorySelect = document.getElementById('categorySelect');
+        const dishCheckboxes = document.querySelectorAll('.dish-checkbox-item');
+
+        categorySelect.addEventListener('change', () => {
+            const selectedCategory = categorySelect.value;
+
+            dishCheckboxes.forEach((checkbox) => {
+                const dishCategory = checkbox.dataset.category;
+                checkbox.disabled = selectedCategory !== 'all' && dishCategory !== selectedCategory;
+            });
+        });
+    </script>
+</body>
+
+</html>

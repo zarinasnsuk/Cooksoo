@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Orders</title>
+</head>
+<body>
+    <h3>New Orders</h3>
+    <ul>
+        {% for order in new_orders %}
+            <li>
+                <h5>Order Details #{{ order[0] }}</h5>
+                <p>Customer Name: {{ order[1] }}</p>
+                <p>Dish: {{ order[2] }}</p>
+                <p>Order Time: {{ order[3] }}</p>
+            </li>
+        {% endfor %}
+    </ul>
+
+    <a href="/admin">Go Back</a>
+</body>
+</html>

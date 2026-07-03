@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Promocode</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        header {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h3 {
+            text-align: center;
+            color: #ddd;
+        }
+
+        h4 {
+            margin-top: 20px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+            text-align: center;
+        }
+
+        form {
+            display: grid;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        input[type="submit"] {
+            background-color: #007bff;
+            color: #fff;
+            cursor: pointer;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #333;
+            color: #fff;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        a.button {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            background-color: #333;
+            color: #fff;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 30px auto;
+            width: 200px;
+        }
+
+        a.button:hover {
+            background-color: #555;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h3>Промокод</h3>
+    </header>
+    <div class="container">
+        <h4>Создать промокод</h4>
+        <form action="/create_promo" method="post">
+            <input name="promo_code" placeholder="Promo Code" type="text" required>
+            <input name="discount_percentage" placeholder="Discount (%)" type="text" required>
+            <input type="submit" value="Create">
+        </form>
+
+        <h4>Удалить промокод</h4>
+        <form action="/delete_promo" method="post">
+            <label for="promo_id">Select Promo to Delete:</label>
+            <select name="promo_id" required>
+                {% for promo in promotions %}
+                    <option value="{{ promo[0] }}">{{ promo[1] }} - {{ promo[2] }}%</option>
+                {% endfor %}
+            </select>
+            <input type="submit" value="Delete">
+        </form>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Промокод</th>
+                    <th>Процент скидки</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for promo in promotions %}
+                    <tr>
+                        <td>{{ promo[1] }}</td>
+                        <td>{{ promo[2] }}%</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <a href="/admin" class="button">Назад</a>
+    </div>
+</body>
+
+</html>

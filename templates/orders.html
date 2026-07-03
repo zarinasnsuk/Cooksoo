@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORDERS</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+        }
+
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+
+        h3 {
+            background-color: #333;
+            color: #fff;
+            padding: 10px;
+            margin: 0;
+            text-align: center;
+        }
+
+        h5 {
+            background-color: #333;
+            color: #fff;
+            padding: 10px;
+            margin: 0;
+            text-align: center;
+        }
+
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+            text-align: center;
+        }
+
+
+        li {
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin: 10px 0;
+            padding: 10px;
+        }
+
+        input[type="submit"] {
+            background-color: #f44336;
+            color: #fff;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        a:hover {
+            text-decoration: underline;
+            color: #333;
+        }
+        a {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            background-color: #333;
+            color: #fff;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+
+        a:hover {
+            background-color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h3>ORDERS</h3>
+        <ul>
+            {% for order in zakazy %}
+                <li>
+                    <h5>Подробности о заказе №{{ order[0] }}</h5>
+                    <p>Имя заказчика: {{ order[1] }}</p>
+                    <p>Блюдо: {{ order[2] }}</p>
+                    <p>Время заказа: {{ order[3] }}</p>
+                    <form action="/delete_order/{{ order[0] }}" method="post">
+                        <input type="submit" value="Delete Order">
+                    </form>
+                </li>
+            {% endfor %}
+        </ul>
+
+    </div>
+<a href="/">Вернуться назад</a>
+</body>
+
+</html>
